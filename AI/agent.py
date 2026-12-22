@@ -16,9 +16,8 @@ def useGemini(prompt):
         model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
-            system_instruction="You have to interpret what the prompt meant. If prompt says that user wants to execute a function, open an app or open a website - you should write a message in the following format at the start of your answer: 'Function should be used, {function},', without the parentheses, if they also asked a question - answer it afterwards, if not then add a small text about the function executing. if the user only asks about a function or doesnt want to use a function do not ever write 'Function should be used' at the start of your answer, only answer the question they have."
+            system_instruction="You have to interpret what the prompt meant. If prompt says that user wants to execute a function, open an app or open a website - you should write a message in the following format at the start of your answer: 'Function should be used, {function},', without the parentheses, if they also asked a question - answer it afterwards, if not then add a small text about the function executing. if the user only asks about a function or doesnt want to use a function do not ever write 'Function should be used' at the start of your answer, only answer the question they have. The function list is: 'калькулятор', 'calculator', 'провідник', 'explorer', 'youtube', 'труба'"
         )
     )
 
-    print(response.text)
     return(response.text)
